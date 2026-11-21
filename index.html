@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrohim Bahritidinov — Windows 95</title>
+  <meta name="description" content="Ibrohim Bahritidinov — Software Developer &amp; Robotics Engineer in Tashkent. Interactive Windows 95 Desktop Portfolio." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="wp-teal">
+  <!-- DESKTOP SURFACE -->
+  <div id="desktop" class="desktop" tabindex="-1">
+    <!-- DESKTOP ICONS -->
+    <div class="desktop-icons" role="list" aria-label="Desktop icons">
+      <button class="desk-icon" type="button" data-open="win-system" role="listitem">
+        <span class="px-icon px-pc" aria-hidden="true"></span>
+        <span class="icon-label">System Properties</span>
+      </button>
+
+      <button class="desk-icon" type="button" data-open="win-explorer" role="listitem">
+        <span class="px-icon px-folder" aria-hidden="true"></span>
+        <span class="icon-label">Explorer - Projects</span>
+      </button>
+
+      <button class="desk-icon" type="button" data-open="win-notepad" role="listitem">
+        <span class="px-icon px-notepad" aria-hidden="true"></span>
+        <span class="icon-label">RESULTS.TXT</span>
+      </button>
+
+      <button class="desk-icon" type="button" data-open="win-dos" role="listitem">
+        <span class="px-icon px-dos" aria-hidden="true"></span>
+        <span class="icon-label">MS-DOS Prompt</span>
+      </button>
+
+      <button class="desk-icon" type="button" data-open="win-display" role="listitem">
+        <span class="px-icon px-display" aria-hidden="true"></span>
+        <span class="icon-label">Display Properties</span>
+      </button>
+    </div>
+
+    <!-- WINDOW 1: SYSTEM PROPERTIES (ABOUT ME) -->
+    <section
+      id="win-system"
+      class="win95-window win-active"
+      style="left: 132px; top: 28px; width: 500px;"
+      data-title="System Properties"
+      data-icon="pc"
+      aria-label="System Properties - About Me"
+    >
+      <div class="title-bar" data-drag>
+        <div class="title-left">
+          <span class="title-ico px-pc-sm" aria-hidden="true"></span>
+          <span class="title-label">System Properties — About Me</span>
+        </div>
+        <div class="title-controls">
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true" data-tab="sys-general">General</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sys-highlights">Highlights</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sys-contact">Contact</button>
+        </div>
+
+        <div class="tab-panel bevel-outset">
+          <!-- TAB: GENERAL -->
+          <div id="sys-general" class="tab-pane is-active">
+            <div class="sys-general-grid">
+              <div class="crt-graphic" aria-hidden="true">
+                <div class="crt-monitor">
+                  <div class="crt-screen">IBROHIM<br />95</div>
+                </div>
+                <div class="crt-stand"></div>
+                <div class="crt-base"></div>
+              </div>
+              <div class="sys-info-col">
+                <p class="sys-heading">System:</p>
+                <p class="sys-indent">Ibrohim Bahritidinov<br />Software Developer &amp; Robotics Engineer<br />B.Sc. Computer Science @ INHA Tashkent</p>
+
+                <p class="sys-heading">Registered to:</p>
+                <p class="sys-indent">Tashkent, Uzbekistan<br />React · TypeScript · Python · Rust</p>
+
+                <p class="sys-heading">Summary:</p>
+                <p class="sys-indent">Building deterministic optimization systems, content-addressed storage engines, Rust CLI tools, and competition robotics.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: HIGHLIGHTS -->
+          <div id="sys-highlights" class="tab-pane">
+            <p class="sys-heading">Verified Track Record:</p>
+            <ul class="win-list">
+              <li><strong>3rd / 60 Teams</strong> — National AI Hackathon Tashkent (LAGRANGE Rx)</li>
+              <li><strong>1st Place</strong> — Oogway Lab Hackathon (MediaGit / FastCDC)</li>
+              <li><strong>1st Place (Sole Winner)</strong> — Farovon × Accelerate Prosperity</li>
+              <li><strong>2x Global Nominee</strong> — NASA Space Apps Challenge (2024, 2025)</li>
+              <li><strong>Team Leader &amp; Senior Engineer</strong> — FIRST Global Tajikistan</li>
+            </ul>
+            <p class="sys-heading" style="margin-top: 10px;">Quick Actions:</p>
+            <div class="btn-row">
+              <button type="button" class="btn95" data-open-direct="win-explorer">Open Explorer - Projects</button>
+              <button type="button" class="btn95" data-open-direct="win-notepad">Open RESULTS.TXT</button>
+            </div>
+          </div>
+
+          <!-- TAB: CONTACT -->
+          <div id="sys-contact" class="tab-pane">
+            <p class="sys-heading">Network &amp; Links:</p>
+            <div class="contact-list-95">
+              <a class="link95" href="mailto:ibo.bahritidinov@gmail.com">Email: ibo.bahritidinov@gmail.com ↗</a>
+              <a class="link95" href="https://github.com/ibrohim-b" target="_blank" rel="noopener noreferrer">GitHub: github.com/ibrohim-b ↗</a>
+              <a class="link95" href="https://www.linkedin.com/in/bahritidinov-ibrohim/" target="_blank" rel="noopener noreferrer">LinkedIn: in/bahritidinov-ibrohim ↗</a>
+              <a class="link95" href="https://t.me/what_a_view" target="_blank" rel="noopener noreferrer">Telegram: @what_a_view ↗</a>
+              <a class="link95" href="https://drive.google.com/file/d/1NWXkb8D12LFrONFAqrPQonnEuHzKR5XC/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume: Open CV.pdf ↗</a>
+            </div>
+            <div class="btn-row" style="margin-top: 12px;">
+              <button id="copy-email-btn" type="button" class="btn95" data-email="ibo.bahritidinov@gmail.com">Copy Email</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <a href="https://drive.google.com/file/d/1NWXkb8D12LFrONFAqrPQonnEuHzKR5XC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn95">CV.pdf</a>
+          <button type="button" class="btn95 btn95-default" data-close-parent="win-system">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 2: EXPLORER - PROJECTS -->
+    <section
+      id="win-explorer"
+      class="win95-window"
+      style="left: 220px; top: 118px; width: 620px;"
+      data-title="Explorer - Projects"
+      data-icon="folder"
+      aria-label="Explorer - Projects"
+    >
+      <div class="title-bar" data-drag>
+        <div class="title-left">
+          <span class="title-ico px-folder-sm" aria-hidden="true"></span>
+          <span class="title-label">Exploring - C:\Ibrohim\Projects</span>
+        </div>
+        <div class="title-controls">
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="menu-bar">
+        <span><u>F</u>ile</span>
+        <span><u>E</u>dit</span>
+        <span><u>V</u>iew</span>
+        <span><u>G</u>o</span>
+        <span><u>H</u>elp</span>
+      </div>
+
+      <div class="address-bar">
+        <span>Address</span>
+        <div class="bevel-inset address-field">C:\Ibrohim\Selected_Projects</div>
+      </div>
+
+      <div class="explorer-split">
+        <div class="bevel-inset explorer-tree" aria-label="Project folders">
+          <div class="tree-root">My Computer</div>
+          <div class="tree-item is-selected" data-proj="all">Selected Projects (4)</div>
+          <div class="tree-item" data-proj="lagrange">LAGRANGE_Rx</div>
+          <div class="tree-item" data-proj="mediagit">MediaGit_CDC</div>
+          <div class="tree-item" data-proj="ember">EMBER</div>
+          <div class="tree-item" data-proj="minesweeper">minesweeper-cli</div>
+        </div>
+
+        <div class="bevel-inset explorer-pane">
+          <div class="proj-cards" id="proj-cards">
+            <article class="proj-card" data-proj-card="lagrange">
+              <div class="proj-head">
+                <strong>LAGRANGE Rx</strong>
+                <span class="badge95">3RD / 60 TEAMS</span>
+              </div>
+              <p>Regulatory-aware pharma profit decision system: multi-period MILP + CVaR core (Rules-as-Code), Document AI, and non-hallucinating solver Copilot.</p>
+              <div class="proj-foot">Python · MILP / CVaR · Team 423IN</div>
+            </article>
+
+            <article class="proj-card" data-proj-card="mediagit">
+              <div class="proj-head">
+                <strong>MediaGit // FastCDC</strong>
+                <span class="badge95">1ST PLACE</span>
+              </div>
+              <p>VCS for heavy <code>.psd</code> and <code>.blend</code> assets. Rebuilt with FastCDC content-defined chunking, SHA-256 addressing, and Zstd compression.</p>
+              <div class="proj-foot">
+                <a href="https://github.com/ibrohim-b/cdc" target="_blank" rel="noopener noreferrer">github.com/ibrohim-b/cdc ↗</a>
+              </div>
+            </article>
+
+            <article class="proj-card" data-proj-card="ember">
+              <div class="proj-head">
+                <strong>EMBER</strong>
+                <span class="badge95">NASA SPACE APPS</span>
+              </div>
+              <p>Evidence map comparing proposed spacecraft fire conditions against 1,678 normalized NASA PSI records across 261 solid-material flight tests.</p>
+              <div class="proj-foot">
+                <a href="https://github.com/itsamirkhon/EMBER" target="_blank" rel="noopener noreferrer">github.com/itsamirkhon/EMBER ↗</a>
+              </div>
+            </article>
+
+            <article class="proj-card" data-proj-card="minesweeper">
+              <div class="proj-head">
+                <strong>minesweeper-cli</strong>
+                <span class="badge95">RUST</span>
+              </div>
+              <p>Fast, zero-bloat terminal Minesweeper written in Rust with customizable grids and WASD/arrow keyboard navigation.</p>
+              <div class="proj-foot">
+                <a href="https://github.com/ibrohim-b/minesweeper-cli" target="_blank" rel="noopener noreferrer">github.com/ibrohim-b/minesweeper-cli ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span class="bevel-inset">4 object(s)</span>
+        <span class="bevel-inset">My Computer</span>
+      </div>
+    </section>
+
+    <!-- WINDOW 3: RESULTS.TXT - NOTEPAD -->
+    <section
+      id="win-notepad"
+      class="win95-window is-closed"
+      style="left: 165px; top: 82px; width: 540px;"
+      data-title="RESULTS.TXT - Notepad"
+      data-icon="notepad"
+      aria-label="RESULTS.TXT - Notepad"
+    >
+      <div class="title-bar" data-drag>
+        <div class="title-left">
+          <span class="title-ico px-notepad-sm" aria-hidden="true"></span>
+          <span class="title-label">RESULTS.TXT - Notepad</span>
+        </div>
+        <div class="title-controls">
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="menu-bar">
+        <span><u>F</u>ile</span>
+        <span><u>E</u>dit</span>
+        <span><u>S</u>earch</span>
+        <span><u>H</u>elp</span>
+      </div>
+      <div class="notepad-body">
+        <div class="bevel-inset notepad-sheet">
+          <table class="table95">
+            <thead>
+              <tr>
+                <th>YEAR</th>
+                <th>COMPETITION</th>
+                <th>RESULT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026</td>
+                <td>National AI Hackathon (Tashkent) — LAGRANGE Rx</td>
+                <td><strong>3rd / 60 Teams</strong></td>
+              </tr>
+              <tr>
+                <td>2026</td>
+                <td>Oogway Lab Hackathon — MediaGit</td>
+                <td><strong>1st Place</strong></td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td>Farovon × Accelerate Prosperity Solution Lab</td>
+                <td><strong>1st (Sole Winner)</strong></td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td>NASA Space Apps Challenge</td>
+                <td><strong>2nd (TJ) · Global Nominee</strong></td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>FIRST Global Robotics Challenge</td>
+                <td><strong>Team Lead (Tajikistan)</strong></td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>NASA Space Apps Challenge</td>
+                <td><strong>6th · Global Nominee</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 4: MS-DOS PROMPT -->
+    <section
+      id="win-dos"
+      class="win95-window is-closed"
+      style="left: 250px; top: 140px; width: 510px;"
+      data-title="MS-DOS Prompt"
+      data-icon="dos"
+      aria-label="MS-DOS Prompt"
+    >
+      <div class="title-bar" data-drag>
+        <div class="title-left">
+          <span class="title-ico px-dos-sm" aria-hidden="true"></span>
+          <span class="title-label">MS-DOS Prompt</span>
+        </div>
+        <div class="title-controls">
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="dos-body">
+        <div id="dos-output" class="bevel-inset dos-screen" aria-live="polite">
+          <div>Microsoft(R) Windows 95</div>
+          <div>&nbsp;&nbsp;&nbsp;(C)Copyright Ibrohim.work 1995-2026.</div>
+          <div class="dos-gap"></div>
+          <div>C:\IBROHIM&gt; whoami</div>
+          <div>ibrohim-b — React, TypeScript, Python, Rust &amp; Robotics</div>
+          <div>C:\IBROHIM&gt; <span class="dos-dim">Type 'help' for commands</span></div>
+        </div>
+        <form id="dos-form" class="dos-input-row" autocomplete="off">
+          <label for="dos-input" class="sr-only">MS-DOS command</label>
+          <span class="dos-prompt">C:\IBROHIM&gt;</span>
+          <input id="dos-input" type="text" placeholder="help | projects | awards | wallpaper | cls" spellcheck="false" />
+          <button type="submit" class="btn95">Run</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- WINDOW 5: DISPLAY PROPERTIES (WALLPAPER SELECTOR) -->
+    <section
+      id="win-display"
+      class="win95-window is-closed"
+      style="left: 300px; top: 70px; width: 390px;"
+      data-title="Display Properties"
+      data-icon="display"
+      aria-label="Display Properties - Wallpaper Selector"
+    >
+      <div class="title-bar" data-drag>
+        <div class="title-left">
+          <span class="title-ico px-display-sm" aria-hidden="true"></span>
+          <span class="title-label">Display Properties</span>
+        </div>
+        <div class="title-controls">
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="tab-strip">
+          <span class="tab-btn is-selected">Background</span>
+        </div>
+        <div class="tab-panel bevel-outset">
+          <div class="monitor-preview-wrap">
+            <div class="monitor-frame">
+              <div id="wp-preview" class="monitor-glass wp-teal">
+                <div class="mini-win"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="sys-heading" style="margin-top: 10px;">Select Wallpaper:</p>
+          <div class="bevel-inset wp-list" role="listbox" aria-label="Wallpaper options">
+            <button type="button" class="wp-option is-selected" data-wp="wp-teal">Windows 95 Teal (Classic)</button>
+            <button type="button" class="wp-option" data-wp="wp-clouds">Windows 95 Clouds</button>
+            <button type="button" class="wp-option" data-wp="wp-hills">Green Hills (XP Bliss)</button>
+            <button type="button" class="wp-option" data-wp="wp-plus">Plus! 95 Dark Grid</button>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn95 btn95-default" data-close-parent="win-display">OK</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT-CLICK DESKTOP CONTEXT MENU -->
+  <div id="context-menu" class="context-menu bevel-outset" hidden>
+    <button type="button" class="ctx-item" data-ctx-open="win-system">Open System Properties</button>
+    <button type="button" class="ctx-item" data-ctx-open="win-explorer">Open Explorer - Projects</button>
+    <button type="button" class="ctx-item" data-ctx-open="win-notepad">Open RESULTS.TXT</button>
+    <button type="button" class="ctx-item" data-ctx-open="win-dos">Open MS-DOS Prompt</button>
+    <hr class="ctx-sep" />
+    <button type="button" class="ctx-item" data-ctx-open="win-display">Properties (Wallpaper)...</button>
+  </div>
+
+  <!-- START MENU -->
+  <div id="start-menu" class="start-menu bevel-outset" hidden>
+    <div class="start-sidebar"><span>Windows<b>95</b></span></div>
+    <div class="start-items">
+      <button type="button" class="start-item" data-start-open="win-system">System Properties (About)</button>
+      <button type="button" class="start-item" data-start-open="win-explorer">Explorer - Projects</button>
+      <button type="button" class="start-item" data-start-open="win-notepad">RESULTS.TXT (Notepad)</button>
+      <button type="button" class="start-item" data-start-open="win-dos">MS-DOS Prompt</button>
+      <button type="button" class="start-item" data-start-open="win-display">Display Properties (Wallpaper)</button>
+      <hr class="ctx-sep" />
+      <a class="start-item" href="https://drive.google.com/file/d/1NWXkb8D12LFrONFAqrPQonnEuHzKR5XC/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open CV.pdf ↗</a>
+    </div>
+  </div>
+
+  <!-- WIN95 TASKBAR -->
+  <footer class="taskbar">
+    <button id="start-btn" type="button" class="start-btn bevel-outset" aria-expanded="false">
+      <span class="win-flag" aria-hidden="true">
+        <i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i>
+      </span>
+      <strong>Start</strong>
+    </button>
+
+    <div id="task-buttons" class="task-buttons"></div>
+
+    <div class="tray bevel-inset">
+      <span>UZT</span>
+      <time id="tray-clock">--:--</time>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

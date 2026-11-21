@@ -1,0 +1,330 @@
+(() => {
+  const desktop = document.getElementById('desktop');
+  const windows = Array.from(document.querySelectorAll('.win95-window'));
+  const taskButtonsEl = document.getElementById('task-buttons');
+  const startBtn = document.getElementById('start-btn');
+  const startMenu = document.getElementById('start-menu');
+  const contextMenu = document.getElementById('context-menu');
+  const clockEl = document.getElementById('tray-clock');
+
+  let zCounter = 20;
+
+  // 1. Live Tashkent Tray Clock
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Tashkent',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      clockEl.textContent = new Date().toTimeString().slice(0, 5);
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  // 2. Window Focus, Open, Close, Minimize, Maximize, Taskbar Sync
+  function renderTaskbar() {
+    if (!taskButtonsEl) return;
+    taskButtonsEl.innerHTML = '';
+    windows.forEach((win) => {
+      if (win.classList.contains('is-closed')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'task-tab';
+      if (win.classList.contains('win-active') && !win.classList.contains('is-minimized')) {
+        btn.classList.add('is-active');
+      }
+      btn.textContent = win.dataset.title || win.id;
+      btn.addEventListener('click', () => {
+        if (win.classList.contains('is-minimized') || !win.classList.contains('win-active')) {
+          openWindow(win.id);
+        } else {
+          win.classList.add('is-minimized');
+          win.classList.remove('win-active');
+          renderTaskbar();
+        }
+      });
+      taskButtonsEl.appendChild(btn);
+    });
+  }
+
+  function focusWindow(win) {
+    zCounter += 1;
+    win.style.zIndex = String(zCounter);
+    windows.forEach((w) => w.classList.toggle('win-active', w === win));
+    renderTaskbar();
+  }
+
+  function openWindow(winId) {
+    const win = document.getElementById(winId);
+    if (!win) return;
+    win.classList.remove('is-closed', 'is-minimized');
+    focusWindow(win);
+  }
+
+  function closeWindow(win) {
+    win.classList.add('is-closed');
+    win.classList.remove('win-active', 'is-maximized');
+    renderTaskbar();
+  }
+
+  windows.forEach((win, idx) => {
+    if (!win.classList.contains('is-closed')) {
+      win.style.zIndex = String(10 + idx);
+    }
+    win.addEventListener('pointerdown', () => focusWindow(win));
+
+    win.querySelectorAll('[data-action]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const action = btn.getAttribute('data-action');
+        if (action === 'min') {
+          win.classList.add('is-minimized');
+          win.classList.remove('win-active');
+          renderTaskbar();
+        } else if (action === 'max') {
+          win.classList.toggle('is-maximized');
+          focusWindow(win);
+        } else if (action === 'close') {
+          closeWindow(win);
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-close-parent]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const win = document.getElementById(btn.getAttribute('data-close-parent'));
+      if (win) closeWindow(win);
+    });
+  });
+
+  document.querySelectorAll('[data-open-direct]').forEach((btn) => {
+    btn.addEventListener('click', () => openWindow(btn.getAttribute('data-open-direct')));
+  });
+
+  // 3. Real Win95 Window Dragging
+  windows.forEach((win) => {
+    const handle = win.querySelector('[data-drag]');
+    if (!handle) return;
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.title-controls')) return;
+      if (win.classList.contains('is-maximized')) return;
+
+      focusWindow(win);
+      const rect = win.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+
+      handle.setPointerCapture(e.pointerId);
+
+      function onMove(ev) {
+        const maxLeft = Math.max(0, window.innerWidth - 80);
+        const maxTop = Math.max(0, window.innerHeight - 70);
+        const nextLeft = Math.max(-rect.width + 80, Math.min(maxLeft, ev.clientX - offsetX));
+        const nextTop = Math.max(0, Math.min(maxTop, ev.clientY - offsetY));
+        win.style.left = `${nextLeft}px`;
+        win.style.top = `${nextTop}px`;
+      }
+
+      function onUp() {
+        handle.removeEventListener('pointermove', onMove);
+        handle.removeEventListener('pointerup', onUp);
+      }
+
+      handle.addEventListener('pointermove', onMove);
+      handle.addEventListener('pointerup', onUp);
+    });
+  });
+
+  // 4. Desktop Icons (Select on click, Open on double-click OR touch/Enter)
+  const deskIcons = document.querySelectorAll('.desk-icon[data-open]');
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+  deskIcons.forEach((icon) => {
+    icon.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deskIcons.forEach((i) => i.classList.remove('is-selected'));
+      icon.classList.add('is-selected');
+      if (isTouch) openWindow(icon.getAttribute('data-open'));
+    });
+
+    icon.addEventListener('dblclick', () => {
+      openWindow(icon.getAttribute('data-open'));
+    });
+  });
+
+  desktop?.addEventListener('click', () => {
+    deskIcons.forEach((i) => i.classList.remove('is-selected'));
+  });
+
+  // 5. System Properties Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-tab');
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-selected', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      tabPanes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+    });
+  });
+
+  // 6. Explorer Tree Filter
+  const treeItems = document.querySelectorAll('.tree-item[data-proj]');
+  const projCards = document.querySelectorAll('[data-proj-card]');
+
+  treeItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const key = item.getAttribute('data-proj');
+      treeItems.forEach((t) => t.classList.toggle('is-selected', t === item));
+      projCards.forEach((card) => {
+        const match = key === 'all' || card.getAttribute('data-proj-card') === key;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // 7. Wallpaper Selector (Display Properties)
+  const wpClasses = ['wp-teal', 'wp-clouds', 'wp-hills', 'wp-plus'];
+  const wpPreview = document.getElementById('wp-preview');
+  const wpOptions = document.querySelectorAll('.wp-option[data-wp]');
+
+  function applyWallpaper(wp) {
+    if (!wpClasses.includes(wp)) wp = 'wp-teal';
+    document.body.classList.remove(...wpClasses);
+    document.body.classList.add(wp);
+    if (wpPreview) {
+      wpPreview.classList.remove(...wpClasses);
+      wpPreview.classList.add(wp);
+    }
+    wpOptions.forEach((opt) => opt.classList.toggle('is-selected', opt.getAttribute('data-wp') === wp));
+    try {
+      localStorage.setItem('ibrohim-wp', wp);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  try {
+    const savedWp = localStorage.getItem('ibrohim-wp');
+    if (savedWp) applyWallpaper(savedWp);
+  } catch {
+    // ignore
+  }
+
+  wpOptions.forEach((opt) => {
+    opt.addEventListener('click', () => applyWallpaper(opt.getAttribute('data-wp')));
+  });
+
+  // 8. Start Menu & Desktop Context Menu
+  function closeMenus() {
+    if (startMenu) startMenu.hidden = true;
+    startBtn?.setAttribute('aria-expanded', 'false');
+    if (contextMenu) contextMenu.hidden = true;
+  }
+
+  startBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = startMenu.hidden;
+    closeMenus();
+    startMenu.hidden = !willOpen;
+    startBtn.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  document.querySelectorAll('[data-start-open], [data-ctx-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-start-open') || btn.getAttribute('data-ctx-open');
+      openWindow(id);
+      closeMenus();
+    });
+  });
+
+  desktop?.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('.win95-window')) return;
+    e.preventDefault();
+    closeMenus();
+    if (!contextMenu) return;
+    contextMenu.hidden = false;
+    const x = Math.min(e.clientX, window.innerWidth - 220);
+    const y = Math.min(e.clientY, window.innerHeight - 190);
+    contextMenu.style.left = `${x}px`;
+    contextMenu.style.top = `${y}px`;
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#start-menu') && e.target !== startBtn && !e.target.closest('#context-menu')) {
+      closeMenus();
+    }
+  });
+
+  // 9. Copy Email
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  copyEmailBtn?.addEventListener('click', async () => {
+    const email = copyEmailBtn.getAttribute('data-email') || 'ibo.bahritidinov@gmail.com';
+    const orig = copyEmailBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyEmailBtn.textContent = 'Copied!';
+    } catch {
+      copyEmailBtn.textContent = email;
+    }
+    setTimeout(() => {
+      copyEmailBtn.textContent = orig;
+    }, 1600);
+  });
+
+  // 10. MS-DOS Prompt
+  const dosForm = document.getElementById('dos-form');
+  const dosInput = document.getElementById('dos-input');
+  const dosOutput = document.getElementById('dos-output');
+
+  const dosCmds = {
+    help: 'Commands: help, whoami, projects, awards, contact, wallpaper, cls',
+    whoami: 'Ibrohim Bahritidinov | INHA CS Tashkent | React, TS, Python, Rust & Robotics',
+    projects: 'LAGRANGE Rx (MILP+AI) | MediaGit (FastCDC+Zstd) | EMBER | minesweeper-cli',
+    awards: '3rd National AI Hackathon (2026) | 1st Oogway Lab (2026) | 1st Farovon Lab | 2x NASA Global Nominee',
+    contact: 'ibo.bahritidinov@gmail.com | github.com/ibrohim-b | t.me/what_a_view',
+  };
+
+  dosForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = dosInput.value.trim();
+    if (!raw) return;
+    const key = raw.toLowerCase();
+
+    if (key === 'cls' || key === 'clear') {
+      dosOutput.innerHTML = '';
+      dosInput.value = '';
+      return;
+    }
+
+    const line1 = document.createElement('div');
+    line1.textContent = `C:\\IBROHIM> ${raw}`;
+    const line2 = document.createElement('div');
+
+    if (key === 'wallpaper') {
+      openWindow('win-display');
+      line2.textContent = 'Opening Display Properties...';
+    } else {
+      line2.textContent = dosCmds[key] || `Bad command or file name: '${raw}'. Type 'help'.`;
+    }
+
+    dosOutput.appendChild(line1);
+    dosOutput.appendChild(line2);
+    dosOutput.scrollTop = dosOutput.scrollHeight;
+    dosInput.value = '';
+  });
+
+  // Initial render
+  renderTaskbar();
+})();
