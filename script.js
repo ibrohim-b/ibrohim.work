@@ -142,7 +142,7 @@
   if (window.innerWidth <= 720) {
     windows.forEach((win) => {
       win.style.left = '8px';
-      win.style.top = '96px';
+      win.style.top = '82px';
     });
     const explorer = document.getElementById('win-explorer');
     if (explorer && !explorer.classList.contains('is-closed')) {

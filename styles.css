@@ -34,7 +34,8 @@ html,
 body {
   margin: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   font-family: var(--font-ui);
   font-size: 12px;
@@ -119,6 +120,7 @@ body.wp-plus,
   position: relative;
   width: 100%;
   height: calc(100vh - 34px);
+  height: calc(100dvh - 34px);
   overflow: hidden;
 }
 
@@ -1059,24 +1061,29 @@ body.wp-plus,
 
 @media (max-width: 720px) {
   .desktop {
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   .desktop-icons {
     position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px 8px 4px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 6px 4px;
   }
 
   .desk-icon {
-    width: 72px;
+    width: 100%;
+    padding: 3px 2px;
+    font-size: 10px;
+    line-height: 1.15;
+    gap: 4px;
   }
 
   .win95-window {
     width: calc(100vw - 16px) !important;
-    max-height: calc(100vh - 138px);
+    max-height: calc(100vh - 122px);
+    max-height: calc(100dvh - 122px);
   }
 
   .win95-window.is-maximized {
@@ -1086,9 +1093,24 @@ body.wp-plus,
     max-height: 100%;
   }
 
+  .dialog-body {
+    padding: 8px;
+  }
+
+  .tab-panel {
+    padding: 10px;
+  }
+
+  .crt-monitor {
+    width: 84px;
+    height: 64px;
+    padding: 6px;
+  }
+
   .sys-general-grid,
   .proj-cards {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .explorer-split {
