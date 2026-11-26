@@ -116,6 +116,19 @@
     }
   }
 
+  function runWindowAction(win, btn) {
+    const action = btn.getAttribute('data-action');
+    if (action === 'min') {
+      minimizeWindow(win);
+    } else if (action === 'max') {
+      const isMax = win.classList.toggle('is-maximized');
+      btn.setAttribute('aria-label', isMax ? 'Restore' : 'Maximize');
+      focusWindow(win);
+    } else if (action === 'close') {
+      closeWindow(win);
+    }
+  }
+
   windows.forEach((win, idx) => {
     if (!win.classList.contains('is-closed')) {
       win.style.zIndex = win.classList.contains('win-active') ? String(zCounter) : String(10 + idx);
@@ -123,23 +136,25 @@
     win.addEventListener('pointerdown', () => focusWindow(win));
 
     win.querySelectorAll('[data-action]').forEach((btn) => {
+      let lastPointerUp = 0;
+
       btn.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
-        focusWindow(win);
+      });
+
+      btn.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.stopPropagation();
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        if (hit && hit.closest('[data-action]') !== btn) return;
+        lastPointerUp = Date.now();
+        runWindowAction(win, btn);
       });
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const action = btn.getAttribute('data-action');
-        if (action === 'min') {
-          minimizeWindow(win);
-        } else if (action === 'max') {
-          const isMax = win.classList.toggle('is-maximized');
-          btn.setAttribute('aria-label', isMax ? 'Restore' : 'Maximize');
-          focusWindow(win);
-        } else if (action === 'close') {
-          closeWindow(win);
-        }
+        if (Date.now() - lastPointerUp < 500) return;
+        runWindowAction(win, btn);
       });
     });
   });
