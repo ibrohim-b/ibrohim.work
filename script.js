@@ -66,6 +66,9 @@
   }
 
   function focusWindow(win) {
+    if (win.classList.contains('win-active') && Number(win.style.zIndex) === zCounter) {
+      return;
+    }
     zCounter += 1;
     win.style.zIndex = String(zCounter);
     windows.forEach((w) => w.classList.toggle('win-active', w === win));
@@ -133,7 +136,14 @@
     if (!win.classList.contains('is-closed')) {
       win.style.zIndex = win.classList.contains('win-active') ? String(zCounter) : String(10 + idx);
     }
-    win.addEventListener('pointerdown', () => focusWindow(win));
+    win.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, input, select, textarea, label')) return;
+      focusWindow(win);
+    });
+    win.addEventListener('click', () => {
+      if (win.classList.contains('is-closed') || win.classList.contains('is-minimized')) return;
+      focusWindow(win);
+    });
 
     win.querySelectorAll('[data-action]').forEach((btn) => {
       let lastPointerUp = 0;
