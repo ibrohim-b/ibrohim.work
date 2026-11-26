@@ -43,13 +43,26 @@
         if (win.classList.contains('is-minimized') || !win.classList.contains('win-active')) {
           openWindow(win.id);
         } else {
-          win.classList.add('is-minimized');
-          win.classList.remove('win-active');
-          renderTaskbar();
+          minimizeWindow(win);
         }
       });
       taskButtonsEl.appendChild(btn);
     });
+  }
+
+  function focusTopWindow() {
+    const visible = windows.filter(
+      (w) => !w.classList.contains('is-closed') && !w.classList.contains('is-minimized')
+    );
+    if (!visible.length) {
+      windows.forEach((w) => w.classList.remove('win-active'));
+      renderTaskbar();
+      return;
+    }
+    const top = visible.reduce((best, w) =>
+      Number(w.style.zIndex || 0) > Number(best.style.zIndex || 0) ? w : best
+    );
+    focusWindow(top);
   }
 
   function focusWindow(win) {
@@ -59,22 +72,53 @@
     renderTaskbar();
   }
 
+  function clampWindow(win) {
+    if (window.innerWidth <= 720 || win.classList.contains('is-maximized')) return;
+    const rect = win.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+    const maxTop = Math.max(8, window.innerHeight - rect.height - 42);
+    const curLeft = parseFloat(win.style.left) || rect.left;
+    const curTop = parseFloat(win.style.top) || rect.top;
+    win.style.left = `${Math.max(8, Math.min(maxLeft, curLeft))}px`;
+    win.style.top = `${Math.max(8, Math.min(maxTop, curTop))}px`;
+  }
+
   function openWindow(winId) {
     const win = document.getElementById(winId);
     if (!win) return;
     win.classList.remove('is-closed', 'is-minimized');
     focusWindow(win);
+    clampWindow(win);
+  }
+
+  function minimizeWindow(win) {
+    const wasActive = win.classList.contains('win-active');
+    win.classList.add('is-minimized');
+    win.classList.remove('win-active');
+    if (wasActive) {
+      focusTopWindow();
+    } else {
+      renderTaskbar();
+    }
   }
 
   function closeWindow(win) {
+    const wasActive = win.classList.contains('win-active');
     win.classList.add('is-closed');
     win.classList.remove('win-active', 'is-maximized');
-    renderTaskbar();
+    const maxBtn = win.querySelector('[data-action="max"]');
+    if (maxBtn) maxBtn.setAttribute('aria-label', 'Maximize');
+    if (wasActive) {
+      focusTopWindow();
+    } else {
+      renderTaskbar();
+    }
   }
 
   windows.forEach((win, idx) => {
     if (!win.classList.contains('is-closed')) {
-      win.style.zIndex = String(10 + idx);
+      win.style.zIndex = win.classList.contains('win-active') ? String(zCounter) : String(10 + idx);
     }
     win.addEventListener('pointerdown', () => focusWindow(win));
 
@@ -83,17 +127,27 @@
         e.stopPropagation();
         const action = btn.getAttribute('data-action');
         if (action === 'min') {
-          win.classList.add('is-minimized');
-          win.classList.remove('win-active');
-          renderTaskbar();
+          minimizeWindow(win);
         } else if (action === 'max') {
-          win.classList.toggle('is-maximized');
+          const isMax = win.classList.toggle('is-maximized');
+          btn.setAttribute('aria-label', isMax ? 'Restore' : 'Maximize');
           focusWindow(win);
         } else if (action === 'close') {
           closeWindow(win);
         }
       });
     });
+  });
+
+  if (window.innerWidth <= 720) {
+    const explorer = document.getElementById('win-explorer');
+    if (explorer && !explorer.classList.contains('is-closed')) {
+      explorer.classList.add('is-minimized');
+    }
+  }
+  windows.forEach((win) => clampWindow(win));
+  window.addEventListener('resize', () => {
+    windows.forEach((win) => clampWindow(win));
   });
 
   document.querySelectorAll('[data-close-parent]').forEach((btn) => {
@@ -151,7 +205,7 @@
       e.stopPropagation();
       deskIcons.forEach((i) => i.classList.remove('is-selected'));
       icon.classList.add('is-selected');
-      if (isTouch) openWindow(icon.getAttribute('data-open'));
+      if (isTouch || e.detail === 0) openWindow(icon.getAttribute('data-open'));
     });
 
     icon.addEventListener('dblclick', () => {
@@ -164,33 +218,53 @@
   });
 
   // 5. System Properties Tabs
-  const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
   const tabPanes = document.querySelectorAll('.tab-pane');
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-tab');
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-selected', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      tabPanes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+  function activateTab(btn) {
+    const targetId = btn.getAttribute('data-tab');
+    tabBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-selected', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    tabPanes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx + 1) % tabBtns.length
+        : (idx - 1 + tabBtns.length) % tabBtns.length;
+      activateTab(tabBtns[nextIdx]);
+      tabBtns[nextIdx].focus();
     });
   });
 
   // 6. Explorer Tree Filter
   const treeItems = document.querySelectorAll('.tree-item[data-proj]');
   const projCards = document.querySelectorAll('[data-proj-card]');
+  const projCardsWrap = document.getElementById('proj-cards');
+  const explorerAddress = document.getElementById('explorer-address');
+  const explorerCount = document.getElementById('explorer-count');
 
   treeItems.forEach((item) => {
     item.addEventListener('click', () => {
       const key = item.getAttribute('data-proj');
+      const path = item.getAttribute('data-path');
       treeItems.forEach((t) => t.classList.toggle('is-selected', t === item));
+      let visibleCount = 0;
       projCards.forEach((card) => {
         const match = key === 'all' || card.getAttribute('data-proj-card') === key;
         card.classList.toggle('is-hidden', !match);
+        if (match) visibleCount += 1;
       });
+      projCardsWrap?.classList.toggle('is-single', key !== 'all');
+      if (explorerAddress && path) explorerAddress.textContent = path;
+      if (explorerCount) explorerCount.textContent = `${visibleCount} object(s)`;
     });
   });
 
@@ -207,7 +281,11 @@
       wpPreview.classList.remove(...wpClasses);
       wpPreview.classList.add(wp);
     }
-    wpOptions.forEach((opt) => opt.classList.toggle('is-selected', opt.getAttribute('data-wp') === wp));
+    wpOptions.forEach((opt) => {
+      const selected = opt.getAttribute('data-wp') === wp;
+      opt.classList.toggle('is-selected', selected);
+      opt.setAttribute('aria-selected', String(selected));
+    });
     try {
       localStorage.setItem('ibrohim-wp', wp);
     } catch {
@@ -263,6 +341,12 @@
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#start-menu') && e.target !== startBtn && !e.target.closest('#context-menu')) {
+      closeMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
       closeMenus();
     }
   });

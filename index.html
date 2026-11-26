@@ -53,22 +53,22 @@
           <span class="title-label">System Properties — About Me</span>
         </div>
         <div class="title-controls">
-          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
-          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
-          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize"></button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize"></button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close"></button>
         </div>
       </div>
 
       <div class="dialog-body">
         <div class="tab-strip" role="tablist">
-          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true" data-tab="sys-general">General</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sys-highlights">Highlights</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sys-contact">Contact</button>
+          <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true" aria-controls="sys-general" data-tab="sys-general">General</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sys-highlights" data-tab="sys-highlights">Highlights</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="sys-contact" data-tab="sys-contact">Contact</button>
         </div>
 
         <div class="tab-panel bevel-outset">
           <!-- TAB: GENERAL -->
-          <div id="sys-general" class="tab-pane is-active">
+          <div id="sys-general" class="tab-pane is-active" role="tabpanel">
             <div class="sys-general-grid">
               <div class="crt-graphic" aria-hidden="true">
                 <div class="crt-monitor">
@@ -91,14 +91,13 @@
           </div>
 
           <!-- TAB: HIGHLIGHTS -->
-          <div id="sys-highlights" class="tab-pane">
-            <p class="sys-heading">Verified Track Record:</p>
+          <div id="sys-highlights" class="tab-pane" role="tabpanel">
+            <p class="sys-heading">Focus &amp; Engineering Highlights:</p>
             <ul class="win-list">
-              <li><strong>3rd / 60 Teams</strong> — National AI Hackathon Tashkent (LAGRANGE Rx)</li>
-              <li><strong>1st Place</strong> — Oogway Lab Hackathon (MediaGit / FastCDC)</li>
-              <li><strong>1st Place (Sole Winner)</strong> — Farovon × Accelerate Prosperity</li>
-              <li><strong>2x Global Nominee</strong> — NASA Space Apps Challenge (2024, 2025)</li>
-              <li><strong>Team Leader &amp; Senior Engineer</strong> — FIRST Global Tajikistan</li>
+              <li><strong>Optimization &amp; AI Systems:</strong> Multi-period MILP + CVaR decision engines with verifiable, non-hallucinating AI copilots.</li>
+              <li><strong>Storage &amp; Systems (Rust / Python):</strong> FastCDC content-defined chunking, SHA-256 addressing, Zstd compression, and zero-bloat CLI tools.</li>
+              <li><strong>Robotics &amp; Leadership:</strong> Team Leader &amp; Senior Engineer for FIRST Global Tajikistan; 2x NASA Space Apps Global Nominee.</li>
+              <li><strong>Competitive Record:</strong> 1st Place at Oogway Lab &amp; Farovon Solution Lab; 3rd / 60 teams at National AI Hackathon Tashkent.</li>
             </ul>
             <p class="sys-heading" style="margin-top: 10px;">Quick Actions:</p>
             <div class="btn-row">
@@ -108,7 +107,7 @@
           </div>
 
           <!-- TAB: CONTACT -->
-          <div id="sys-contact" class="tab-pane">
+          <div id="sys-contact" class="tab-pane" role="tabpanel">
             <p class="sys-heading">Network &amp; Links:</p>
             <div class="contact-list-95">
               <a class="link95" href="mailto:ibo.bahritidinov@gmail.com">Email: ibo.bahritidinov@gmail.com ↗</a>
@@ -145,13 +144,13 @@
           <span class="title-label">Exploring - C:\Ibrohim\Projects</span>
         </div>
         <div class="title-controls">
-          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
-          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
-          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize"></button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize"></button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close"></button>
         </div>
       </div>
 
-      <div class="menu-bar">
+      <div class="menu-bar" aria-hidden="true">
         <span><u>F</u>ile</span>
         <span><u>E</u>dit</span>
         <span><u>V</u>iew</span>
@@ -161,17 +160,17 @@
 
       <div class="address-bar">
         <span>Address</span>
-        <div class="bevel-inset address-field">C:\Ibrohim\Selected_Projects</div>
+        <div id="explorer-address" class="bevel-inset address-field">C:\Ibrohim\Selected_Projects</div>
       </div>
 
       <div class="explorer-split">
-        <div class="bevel-inset explorer-tree" aria-label="Project folders">
+        <div class="bevel-inset explorer-tree" role="tree" aria-label="Project folders">
           <div class="tree-root">My Computer</div>
-          <div class="tree-item is-selected" data-proj="all">Selected Projects (4)</div>
-          <div class="tree-item" data-proj="lagrange">LAGRANGE_Rx</div>
-          <div class="tree-item" data-proj="mediagit">MediaGit_CDC</div>
-          <div class="tree-item" data-proj="ember">EMBER</div>
-          <div class="tree-item" data-proj="minesweeper">minesweeper-cli</div>
+          <button type="button" class="tree-item is-selected" data-proj="all" data-path="C:\Ibrohim\Selected_Projects">Selected Projects (4)</button>
+          <button type="button" class="tree-item" data-proj="lagrange" data-path="C:\Ibrohim\Selected_Projects\LAGRANGE_Rx">LAGRANGE_Rx</button>
+          <button type="button" class="tree-item" data-proj="mediagit" data-path="C:\Ibrohim\Selected_Projects\MediaGit_CDC">MediaGit_CDC</button>
+          <button type="button" class="tree-item" data-proj="ember" data-path="C:\Ibrohim\Selected_Projects\EMBER">EMBER</button>
+          <button type="button" class="tree-item" data-proj="minesweeper" data-path="C:\Ibrohim\Selected_Projects\minesweeper-cli">minesweeper-cli</button>
         </div>
 
         <div class="bevel-inset explorer-pane">
@@ -182,7 +181,9 @@
                 <span class="badge95">3RD / 60 TEAMS</span>
               </div>
               <p>Regulatory-aware pharma profit decision system: multi-period MILP + CVaR core (Rules-as-Code), Document AI, and non-hallucinating solver Copilot.</p>
-              <div class="proj-foot">Python · MILP / CVaR · Team 423IN</div>
+              <div class="proj-foot">
+                <span class="proj-stack">Python · MILP / CVaR · Team 423IN (Private)</span>
+              </div>
             </article>
 
             <article class="proj-card" data-proj-card="mediagit">
@@ -222,7 +223,7 @@
       </div>
 
       <div class="status-bar">
-        <span class="bevel-inset">4 object(s)</span>
+        <span id="explorer-count" class="bevel-inset">4 object(s)</span>
         <span class="bevel-inset">My Computer</span>
       </div>
     </section>
@@ -242,12 +243,12 @@
           <span class="title-label">RESULTS.TXT - Notepad</span>
         </div>
         <div class="title-controls">
-          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
-          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
-          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize"></button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize"></button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close"></button>
         </div>
       </div>
-      <div class="menu-bar">
+      <div class="menu-bar" aria-hidden="true">
         <span><u>F</u>ile</span>
         <span><u>E</u>dit</span>
         <span><u>S</u>earch</span>
@@ -315,9 +316,9 @@
           <span class="title-label">MS-DOS Prompt</span>
         </div>
         <div class="title-controls">
-          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
-          <button type="button" class="wbtn" data-action="max" aria-label="Maximize">□</button>
-          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize"></button>
+          <button type="button" class="wbtn" data-action="max" aria-label="Maximize"></button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close"></button>
         </div>
       </div>
       <div class="dos-body">
@@ -353,8 +354,8 @@
           <span class="title-label">Display Properties</span>
         </div>
         <div class="title-controls">
-          <button type="button" class="wbtn" data-action="min" aria-label="Minimize">_</button>
-          <button type="button" class="wbtn" data-action="close" aria-label="Close">×</button>
+          <button type="button" class="wbtn" data-action="min" aria-label="Minimize"></button>
+          <button type="button" class="wbtn" data-action="close" aria-label="Close"></button>
         </div>
       </div>
 
@@ -373,10 +374,10 @@
 
           <p class="sys-heading" style="margin-top: 10px;">Select Wallpaper:</p>
           <div class="bevel-inset wp-list" role="listbox" aria-label="Wallpaper options">
-            <button type="button" class="wp-option is-selected" data-wp="wp-teal">Windows 95 Teal (Classic)</button>
-            <button type="button" class="wp-option" data-wp="wp-clouds">Windows 95 Clouds</button>
-            <button type="button" class="wp-option" data-wp="wp-hills">Green Hills (XP Bliss)</button>
-            <button type="button" class="wp-option" data-wp="wp-plus">Plus! 95 Dark Grid</button>
+            <button type="button" class="wp-option is-selected" role="option" aria-selected="true" data-wp="wp-teal">Windows 95 Teal (Classic)</button>
+            <button type="button" class="wp-option" role="option" aria-selected="false" data-wp="wp-clouds">Windows 95 Clouds</button>
+            <button type="button" class="wp-option" role="option" aria-selected="false" data-wp="wp-hills">Green Hills (XP Bliss)</button>
+            <button type="button" class="wp-option" role="option" aria-selected="false" data-wp="wp-plus">Plus! 95 Dark Grid</button>
           </div>
         </div>
         <div class="dialog-footer">

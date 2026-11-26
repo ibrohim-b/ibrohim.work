@@ -11,7 +11,7 @@
   --dark: #000000;
   --navy: #000080;
   --navy-grad: #1084D0;
-  --font-ui: 'Tahoma', 'MS Sans Serif', 'Geneva', system-ui, sans-serif;
+  --font-ui: 'Tahoma', 'MS Sans Serif', 'Verdana', 'Geneva', sans-serif;
   --font-mono: 'Courier New', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -38,8 +38,20 @@ body {
   overflow: hidden;
   font-family: var(--font-ui);
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #000000;
+}
+
+.title-bar,
+.menu-bar,
+.taskbar,
+.desk-icon,
+.btn95,
+.tab-btn,
+.start-menu,
+.context-menu,
+.tree-item,
+.wp-option {
   user-select: none;
 }
 
@@ -212,14 +224,30 @@ body.wp-plus,
   width: 14px;
   height: 14px;
   display: inline-block;
+  position: relative;
   border: 1px solid #000000;
   flex-shrink: 0;
 }
-.px-pc-sm { background: #008080; }
-.px-folder-sm { background: #FFD447; }
-.px-notepad-sm { background: #FFFFFF; }
-.px-dos-sm { background: #000000; }
-.px-display-sm { background: #2D7CD6; }
+.px-pc-sm {
+  background: #C0C0C0;
+  box-shadow: inset 2px 2px 0 #008080, inset -2px -4px 0 #008080;
+}
+.px-folder-sm {
+  background: #FFD447;
+  box-shadow: inset 1px 1px 0 #FFF3A1, inset -1px -1px 0 #C48B00;
+}
+.px-notepad-sm {
+  background: #FFFFFF;
+  box-shadow: inset 0 3px 0 #2D7CD6, inset 0 6px 0 #FFFFFF, inset 0 7px 0 #808080, inset 0 9px 0 #FFFFFF, inset 0 10px 0 #808080;
+}
+.px-dos-sm {
+  background: #000000;
+  box-shadow: inset 0 3px 0 #000080;
+}
+.px-display-sm {
+  background: #2D7CD6;
+  box-shadow: inset 0 -4px 0 #3D9A28;
+}
 
 /* ==========================================================================
    WINDOWS
@@ -259,8 +287,8 @@ body.wp-plus,
   justify-content: space-between;
   gap: 8px;
   padding: 3px 5px;
-  background: var(--shadow);
-  color: #DFDFDF;
+  background: #686868;
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 12px;
   cursor: grab;
@@ -295,15 +323,13 @@ body.wp-plus,
 }
 
 .wbtn {
+  position: relative;
   width: 16px;
   height: 14px;
   padding: 0;
   background: var(--silver);
   color: #000000;
   font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
   border-top: 2px solid var(--light);
   border-left: 2px solid var(--light);
   border-right: 2px solid var(--dark);
@@ -316,6 +342,68 @@ body.wp-plus,
   border-left: 2px solid var(--dark);
   border-right: 2px solid var(--light);
   border-bottom: 2px solid var(--light);
+}
+
+.wbtn[data-action="min"]::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  width: 6px;
+  height: 2px;
+  background: #000000;
+}
+
+.wbtn[data-action="max"]::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #000000;
+  border-top-width: 2px;
+}
+
+.win95-window.is-maximized .wbtn[data-action="max"]::before {
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #000000;
+  border-top-width: 2px;
+  background: var(--silver);
+}
+
+.win95-window.is-maximized .wbtn[data-action="max"]::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #000000;
+  border-top-width: 2px;
+  background: var(--silver);
+}
+
+.wbtn[data-action="close"]::before,
+.wbtn[data-action="close"]::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 8px;
+  height: 1.5px;
+  background: #000000;
+}
+
+.wbtn[data-action="close"]::before {
+  transform: rotate(45deg);
+}
+
+.wbtn[data-action="close"]::after {
+  transform: rotate(-45deg);
 }
 
 .menu-bar {
@@ -344,6 +432,10 @@ body.wp-plus,
 .dialog-body {
   padding: 10px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .tab-strip {
@@ -375,6 +467,7 @@ body.wp-plus,
 
 .tab-panel {
   padding: 14px;
+  flex: 1;
 }
 
 .tab-pane {
@@ -539,8 +632,16 @@ body.wp-plus,
 }
 
 .tree-item {
+  display: block;
+  width: calc(100% - 10px);
   padding: 3px 6px;
   margin-left: 10px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #000000;
   cursor: pointer;
 }
 
@@ -558,6 +659,10 @@ body.wp-plus,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.proj-cards.is-single {
+  grid-template-columns: 1fr;
 }
 
 .proj-card {
@@ -590,7 +695,8 @@ body.wp-plus,
 
 .proj-card p {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
+  line-height: 1.45;
   user-select: text;
 }
 
@@ -598,6 +704,11 @@ body.wp-plus,
   margin-top: auto;
   font-size: 11px;
   font-weight: 700;
+}
+
+.proj-stack {
+  color: #404040;
+  font-weight: 600;
 }
 
 .proj-foot a {
@@ -850,6 +961,15 @@ body.wp-plus,
   cursor: pointer;
 }
 
+.start-btn[aria-expanded="true"] {
+  background: #DFDFDF;
+  border-top: 2px solid var(--dark);
+  border-left: 2px solid var(--dark);
+  border-right: 2px solid var(--light);
+  border-bottom: 2px solid var(--light);
+  box-shadow: inset 1px 1px 0 var(--shadow), inset -1px -1px 0 var(--highlight);
+}
+
 .win-flag {
   display: grid;
   grid-template-columns: 6px 6px;
@@ -910,16 +1030,79 @@ body.wp-plus,
   white-space: nowrap;
 }
 
+.wbtn:focus-visible,
+.btn95:focus-visible,
+.tab-btn:focus-visible,
+.start-btn:focus-visible,
+.task-tab:focus-visible,
+.tree-item:focus-visible,
+.wp-option:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -3px;
+}
+
+.tree-item.is-selected:focus-visible,
+.wp-option.is-selected:focus-visible,
+.ctx-item:focus-visible,
+.start-item:focus-visible {
+  outline: 1px dotted #FFFF00;
+  outline-offset: -2px;
+}
+
+.link95:focus-visible,
+.proj-foot a:focus-visible,
+#dos-input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
 @media (max-width: 720px) {
+  .desktop {
+    overflow-y: auto;
+  }
+
+  .desktop-icons {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 8px 4px;
+  }
+
+  .desk-icon {
+    width: 72px;
+  }
+
   .win95-window {
     left: 8px !important;
-    top: 8px !important;
+    top: 96px !important;
     width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - 138px);
+  }
+
+  .win95-window.is-maximized {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-height: 100%;
   }
 
   .sys-general-grid,
-  .explorer-split,
   .proj-cards {
     grid-template-columns: 1fr;
+  }
+
+  .explorer-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow: auto;
+  }
+
+  .explorer-tree {
+    max-height: 105px;
+  }
+
+  .explorer-pane {
+    min-height: 180px;
   }
 }
