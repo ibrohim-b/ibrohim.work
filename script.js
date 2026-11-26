@@ -123,6 +123,11 @@
     win.addEventListener('pointerdown', () => focusWindow(win));
 
     win.querySelectorAll('[data-action]').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        focusWindow(win);
+      });
+
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const action = btn.getAttribute('data-action');
