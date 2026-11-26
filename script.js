@@ -73,7 +73,7 @@
   }
 
   function clampWindow(win) {
-    if (window.innerWidth <= 720 || win.classList.contains('is-maximized')) return;
+    if (win.classList.contains('is-maximized')) return;
     const rect = win.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
@@ -140,6 +140,10 @@
   });
 
   if (window.innerWidth <= 720) {
+    windows.forEach((win) => {
+      win.style.left = '8px';
+      win.style.top = '96px';
+    });
     const explorer = document.getElementById('win-explorer');
     if (explorer && !explorer.classList.contains('is-closed')) {
       explorer.classList.add('is-minimized');
@@ -189,10 +193,12 @@
       function onUp() {
         handle.removeEventListener('pointermove', onMove);
         handle.removeEventListener('pointerup', onUp);
+        handle.removeEventListener('pointercancel', onUp);
       }
 
       handle.addEventListener('pointermove', onMove);
       handle.addEventListener('pointerup', onUp);
+      handle.addEventListener('pointercancel', onUp);
     });
   });
 

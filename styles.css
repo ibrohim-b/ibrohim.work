@@ -292,6 +292,7 @@ body.wp-plus,
   font-weight: 700;
   font-size: 12px;
   cursor: grab;
+  touch-action: none;
 }
 
 .title-bar:active {
@@ -1074,8 +1075,6 @@ body.wp-plus,
   }
 
   .win95-window {
-    left: 8px !important;
-    top: 96px !important;
     width: calc(100vw - 16px) !important;
     max-height: calc(100vh - 138px);
   }
