@@ -321,14 +321,14 @@ body.wp-plus,
 
 .title-controls {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
 .wbtn {
   position: relative;
-  width: 16px;
-  height: 14px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   background: var(--silver);
   color: #000000;
@@ -1077,6 +1077,12 @@ body.wp-plus,
   outline-offset: 1px;
 }
 
+#win-system { left: 132px; top: 28px; width: 500px; }
+#win-explorer { left: 220px; top: 118px; width: 620px; }
+#win-notepad { left: 165px; top: 82px; width: 540px; }
+#win-dos { left: 250px; top: 140px; width: 510px; }
+#win-display { left: 300px; top: 70px; width: 390px; }
+
 @media (max-width: 720px) {
   .desktop {
     overflow: hidden;
@@ -1099,6 +1105,8 @@ body.wp-plus,
   }
 
   .win95-window {
+    left: 8px;
+    top: 82px;
     width: calc(100vw - 16px) !important;
     max-height: calc(100vh - 122px);
     max-height: calc(100dvh - 122px);
@@ -1143,16 +1151,5 @@ body.wp-plus,
 
   .explorer-pane {
     min-height: 180px;
-  }
-}
-
-@media (pointer: coarse), (max-width: 720px) {
-  .title-controls {
-    gap: 4px;
-  }
-
-  .wbtn {
-    width: 24px;
-    height: 22px;
   }
 }

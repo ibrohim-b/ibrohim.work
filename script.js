@@ -291,7 +291,11 @@
     item.addEventListener('click', () => {
       const key = item.getAttribute('data-proj');
       const path = item.getAttribute('data-path');
-      treeItems.forEach((t) => t.classList.toggle('is-selected', t === item));
+      treeItems.forEach((t) => {
+        const selected = t === item;
+        t.classList.toggle('is-selected', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
       let visibleCount = 0;
       projCards.forEach((card) => {
         const match = key === 'all' || card.getAttribute('data-proj-card') === key;

@@ -48,30 +48,30 @@
 </head>
 <body class="wp-teal">
   <!-- DESKTOP SURFACE -->
-  <div id="desktop" class="desktop" tabindex="-1">
+  <main id="desktop" class="desktop" tabindex="-1">
     <!-- DESKTOP ICONS -->
-    <div class="desktop-icons" role="list" aria-label="Desktop icons">
-      <button class="desk-icon" type="button" data-open="win-system" role="listitem">
+    <div class="desktop-icons" aria-label="Desktop icons">
+      <button class="desk-icon" type="button" data-open="win-system">
         <span class="px-icon px-pc" aria-hidden="true"></span>
         <span class="icon-label">System Properties</span>
       </button>
 
-      <button class="desk-icon" type="button" data-open="win-explorer" role="listitem">
+      <button class="desk-icon" type="button" data-open="win-explorer">
         <span class="px-icon px-folder" aria-hidden="true"></span>
         <span class="icon-label">Explorer - Projects</span>
       </button>
 
-      <button class="desk-icon" type="button" data-open="win-notepad" role="listitem">
+      <button class="desk-icon" type="button" data-open="win-notepad">
         <span class="px-icon px-notepad" aria-hidden="true"></span>
         <span class="icon-label">RESULTS.TXT</span>
       </button>
 
-      <button class="desk-icon" type="button" data-open="win-dos" role="listitem">
+      <button class="desk-icon" type="button" data-open="win-dos">
         <span class="px-icon px-dos" aria-hidden="true"></span>
         <span class="icon-label">MS-DOS Prompt</span>
       </button>
 
-      <button class="desk-icon" type="button" data-open="win-display" role="listitem">
+      <button class="desk-icon" type="button" data-open="win-display">
         <span class="px-icon px-display" aria-hidden="true"></span>
         <span class="icon-label">Display Properties</span>
       </button>
@@ -81,7 +81,6 @@
     <section
       id="win-system"
       class="win95-window win-active"
-      style="left: 132px; top: 28px; width: 500px;"
       data-title="System Properties"
       data-icon="pc"
       aria-label="System Properties - About Me"
@@ -176,7 +175,6 @@
     <section
       id="win-explorer"
       class="win95-window"
-      style="left: 220px; top: 118px; width: 620px;"
       data-title="Explorer - Projects"
       data-icon="folder"
       aria-label="Explorer - Projects"
@@ -208,12 +206,12 @@
 
       <div class="explorer-split">
         <div class="bevel-inset explorer-tree" role="tree" aria-label="Project folders">
-          <div class="tree-root">My Computer</div>
-          <button type="button" class="tree-item is-selected" data-proj="all" data-path="C:\Ibrohim\Selected_Projects">Selected Projects (4)</button>
-          <button type="button" class="tree-item" data-proj="lagrange" data-path="C:\Ibrohim\Selected_Projects\LAGRANGE_Rx">LAGRANGE_Rx</button>
-          <button type="button" class="tree-item" data-proj="mediagit" data-path="C:\Ibrohim\Selected_Projects\MediaGit_CDC">MediaGit_CDC</button>
-          <button type="button" class="tree-item" data-proj="ember" data-path="C:\Ibrohim\Selected_Projects\EMBER">EMBER</button>
-          <button type="button" class="tree-item" data-proj="minesweeper" data-path="C:\Ibrohim\Selected_Projects\minesweeper-cli">minesweeper-cli</button>
+          <div class="tree-root" role="presentation">My Computer</div>
+          <button type="button" class="tree-item is-selected" role="treeitem" aria-selected="true" data-proj="all" data-path="C:\Ibrohim\Selected_Projects">Selected Projects (4)</button>
+          <button type="button" class="tree-item" role="treeitem" aria-selected="false" data-proj="lagrange" data-path="C:\Ibrohim\Selected_Projects\LAGRANGE_Rx">LAGRANGE_Rx</button>
+          <button type="button" class="tree-item" role="treeitem" aria-selected="false" data-proj="mediagit" data-path="C:\Ibrohim\Selected_Projects\MediaGit_CDC">MediaGit_CDC</button>
+          <button type="button" class="tree-item" role="treeitem" aria-selected="false" data-proj="ember" data-path="C:\Ibrohim\Selected_Projects\EMBER">EMBER</button>
+          <button type="button" class="tree-item" role="treeitem" aria-selected="false" data-proj="minesweeper" data-path="C:\Ibrohim\Selected_Projects\minesweeper-cli">minesweeper-cli</button>
         </div>
 
         <div class="bevel-inset explorer-pane">
@@ -275,7 +273,6 @@
     <section
       id="win-notepad"
       class="win95-window is-closed"
-      style="left: 165px; top: 82px; width: 540px;"
       data-title="RESULTS.TXT - Notepad"
       data-icon="notepad"
       aria-label="RESULTS.TXT - Notepad"
@@ -348,7 +345,6 @@
     <section
       id="win-dos"
       class="win95-window is-closed"
-      style="left: 250px; top: 140px; width: 510px;"
       data-title="MS-DOS Prompt"
       data-icon="dos"
       aria-label="MS-DOS Prompt"
@@ -386,7 +382,6 @@
     <section
       id="win-display"
       class="win95-window is-closed"
-      style="left: 300px; top: 70px; width: 390px;"
       data-title="Display Properties"
       data-icon="display"
       aria-label="Display Properties - Wallpaper Selector"
@@ -428,7 +423,7 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <!-- RIGHT-CLICK DESKTOP CONTEXT MENU -->
   <div id="context-menu" class="context-menu bevel-outset" hidden>
@@ -471,6 +466,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
