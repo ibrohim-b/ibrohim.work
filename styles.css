@@ -546,7 +546,14 @@ body.wp-plus,
 
 .sys-heading {
   margin: 0 0 2px;
+  font-size: inherit;
   font-weight: 700;
+}
+
+.win95-h1 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
 }
 
 .sys-indent {
@@ -691,6 +698,12 @@ body.wp-plus,
   justify-content: space-between;
   align-items: center;
   gap: 6px;
+}
+
+.proj-head h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
 }
 
 .badge95 {
