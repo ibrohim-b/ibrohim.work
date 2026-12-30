@@ -1,15 +1,15 @@
 # ibrohim.work
 
-Static, zero-framework personal portfolio for **Ibrohim Bahritidinov** — built as an interactive **Windows 95 Desktop OS**.
+Personal portfolio for **Ibrohim Bahritidinov**, built with the [`framed.bio`](https://github.com/ibrohim-b/framed.bio) interactive OpenCV object-frame template.
 
-## Features
-- **Draggable, Stackable Windows**: Drag by title bars, minimize/maximize/close, and switch via the Start Menu or Taskbar.
-- **Apps**:
-  - `System Properties — About Me` (General, Highlights, Contact tabs)
-  - `Explorer - Projects` (`LAGRANGE Rx`, `MediaGit // FastCDC`, `EMBER`, `minesweeper-cli`)
-  - `RESULTS.TXT - Notepad` (Competition results)
-  - `MS-DOS Prompt` (Interactive terminal)
-  - `Display Properties` (Wallpaper selector: Win95 Teal, Win95 Clouds, Green Hills, Plus! Dark Grid)
+> The previous Windows 95 desktop portfolio is archived at [`ibrohim-b/ibrohim.work-win95`](https://github.com/ibrohim-b/ibrohim.work-win95).
+
+## Sections
+- **About me** — Software Developer & Robotics Engineer (INHA University in Tashkent, B.Sc. CS)
+- **Projects** — `LAGRANGE Rx`, `MediaGit // FastCDC`, `EMBER`, `minesweeper-cli`, Freelance Systems
+- **Awards** — National AI Hackathon (3rd/60), Oogway Lab (1st), Farovon Solution Lab (1st), 2x NASA Space Apps Global Nominee, FIRST Global Team Lead
+- **Certificates** — FIRST Global, Technovation Girls IT Mentor, NASA Space Apps, REV Robotics, IT-Run Android, Self-taught systems & web stack
+- **Education** — INHA University in Tashkent (SOCIE), A.P. Chekhov High School (Silver Medal, 4.88/5.00), American Space Khujand
 
 ## Local Preview
 ```bash
